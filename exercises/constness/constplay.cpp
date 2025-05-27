@@ -24,7 +24,7 @@ void read(const int* a) {
     [[maybe_unused]] int val = *a;
 }
 void read(int const & a) {
-    [[maybe_unused]] int val = a = 2;
+    // [[maybe_unused]] int val = a = 2; Помилка: посилання на константне значення 
 }
 
 struct Test {
@@ -40,18 +40,18 @@ int main() {
     // try pointer to constant
     int a = 1, b = 2;
     int const *i = &a;
-    *i = 5;
+     // *i = 5; // Помилка: не можна змінювати значення через вказівник на константу
     i = &b;
 
     // try constant pointer
     int * const j = &a;
     *j = 5;
-    j = &b;
+   // j = &b; // Помилка: j — це константний вказівник, не можна переназначити
 
     // try constant pointer to constant
     int const * const k = &a;
-    *k = 5;
-    k = &b;
+    // *k = 5; // Помилка: не можна змінити значення через вказівник на константу
+    // k = &b; // Помилка: не можна переназначити адресу
 
     // try constant arguments of functions
     int l = 0;
@@ -66,7 +66,7 @@ int main() {
       int *p = &a;
       const int *r = &b;
       write(p);
-      write(r);
+       // write(r);  // Помилка: неможливо передати const int* у write(int*) — write може змінити значення
       read(p);
       read(r);
     }
@@ -75,9 +75,9 @@ int main() {
     {
       int p = 0;
       const int r = 0;
-      write(2);
-      write(r);
-      read(2);
+      // write(2);  //  Помилка: не можна взяти посилання на літерал (немає змінної, щоб отримати reference)
+        // write(r);  //  Помилка: write(int&) очікує немодифікований аргумент, а r — const
+        // read(2);   //  Помилка: read(int const &) має reference, але літерал не можна змінити через = 2
       read(r);
     }
 
@@ -86,7 +86,7 @@ int main() {
     const Test tc;
     std::string s("World");
     t.hello(s);
-    tc.hello(s);
+     // tc.hello(s);    // Помилка: метод hello не є константним, а об'єкт tc є const
     t.helloConst(s);
     tc.helloConst(s);
 
